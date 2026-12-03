@@ -146,7 +146,7 @@ function MobileFullScreen({
         <div
           key={LABELS[i]}
           className="relative w-full overflow-hidden"
-          style={{ height: sectionH, contain: "layout style paint" }}
+          style={{ height: sectionH }}
         >
           <div
             className="absolute left-0 top-0"
@@ -334,7 +334,6 @@ export default function App() {
           <div
             key={LABELS[i]}
             className="relative h-[631px] w-full shrink-0"
-            style={{ contain: "layout style paint" }}
           >
             {screen}
             <span

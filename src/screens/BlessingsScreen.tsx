@@ -38,6 +38,19 @@ export default function BlessingsScreen({ nameRef }: { nameRef: RefObject<HTMLIn
   const [touched, setTouched] = useState(false);
   const [sent, setSent] = useState<Blessing | null>(null);
 
+  /** Prevent browser focus/caret auto-scroll inside scaled containers from jumping back to page 1. */
+  const keepScrollAnchored = (target: EventTarget | null) => {
+    const node = target as HTMLElement | null;
+    const scroller = node?.closest<HTMLElement>(".phone-scroll, .mobile-fullscreen");
+    if (!scroller) return;
+    const savedTop = scroller.scrollTop;
+    requestAnimationFrame(() => {
+      if (Math.abs(scroller.scrollTop - savedTop) > 120) {
+        scroller.scrollTop = savedTop;
+      }
+    });
+  };
+
   const submit = (e: FormEvent) => {
     e.preventDefault();
     const trimmed = name.trim();
@@ -180,7 +193,12 @@ export default function BlessingsScreen({ nameRef }: { nameRef: RefObject<HTMLIn
           onSubmit={submit}
           noValidate
           onPointerEnter={() => setTouched(true)}
-          onFocus={() => setTouched(true)}
+          onPointerDown={(e) => keepScrollAnchored(e.target)}
+          onFocus={(e) => {
+            setTouched(true);
+            keepScrollAnchored(e.target);
+          }}
+          onInput={(e) => keepScrollAnchored(e.target)}
           className="absolute"
           style={{ left: 16, top: 210, width: 252 }}
         >
